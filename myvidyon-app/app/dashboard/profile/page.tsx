@@ -18,22 +18,42 @@ export default function ProfilePage() {
     setPhone(localStorage.getItem("studentPhone") || "");
   }, []);
 
-  function handleSave(e: React.FormEvent) {
-    e.preventDefault();
-
-    if (!course || !college || !phone) {
-      setMessage("Please fill in all profile details.");
-      return;
-    }
-
-    localStorage.setItem("studentName", name);
-    localStorage.setItem("studentEmail", email);
-    localStorage.setItem("studentCourse", course);
-    localStorage.setItem("studentCollege", college);
-    localStorage.setItem("studentPhone", phone);
-
-    setMessage("Profile saved successfully!");
+  const handleSave = async () => {
+  if (!name || !email || !phone || !course || !college) {
+    alert("Please fill all fields!");
+    return;
   }
+
+  try {
+    const response = await fetch("/api/profile", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        name,
+        email,
+        phone,
+        course,
+        college,
+      }),
+    });
+
+    const data = await response.json();
+
+    if (response.ok) {
+      localStorage.setItem("studentName", name);
+      localStorage.setItem("studentEmail", email);
+
+      alert("Profile saved successfully to MongoDB!");
+    } else {
+      alert(data.message || "Failed to save profile");
+    }
+  } catch (error) {
+    console.error("Error saving profile:", error);
+    alert("Something went wrong!");
+  }
+};
 
   return (
     <main className="min-h-screen bg-slate-100 p-6">
