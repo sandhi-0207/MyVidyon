@@ -25,6 +25,9 @@ export default function Home() {
       return;
     }
 
+    localStorage.setItem("studentName", name);
+    localStorage.setItem("studentEmail", email);
+
     setMessage("Registration successful!");
     setTimeout(() => {
   router.push("/login");

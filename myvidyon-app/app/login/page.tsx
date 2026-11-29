@@ -16,8 +16,12 @@ export default function LoginPage() {
       setMessage("Please fill in all fields.");
       return;
     }
+    localStorage.setItem("studentEmail", email);
 
     setMessage("Login form submitted successfully!");
+    setTimeout(() => {
+  router.push("/dashboard");
+}, 1000);
   }
 
   return (
