@@ -1,96 +1,65 @@
 # MyVidyon – Intelligent Onboarding Platform
 
-## About the Project
-MyVidyon is an intelligent student onboarding platform developed as part of a CSE internship project. It helps students register, log in, manage their profiles, and track their onboarding progress.
+MyVidyon is an intelligent student onboarding platform designed to simplify the student registration and onboarding process.
 
 ## Technologies Used
+
 - Next.js
 - React
 - TypeScript
 - Tailwind CSS
 - MongoDB
-- MongoDB Compass
+- Postman
 
 ## Features
 
-### Student Registration
-- Student registration form
-- Basic input validation
-- Registration details stored locally for the frontend demonstration
+- Student Registration
+- Student Login UI
+- Student Dashboard
+- Student Profile Management
+- MongoDB Database Integration
+- Backend API Integration
+- CRUD Operations
 
-### Student Login
-- Login interface
-- Basic form validation
+## Backend APIs
 
-### Dashboard
-- Personalized welcome message
-- Onboarding status
-- Profile completion status
+The project uses Next.js API routes to communicate with MongoDB.
 
-### Student Profile
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/profile` | Save student profile |
+| GET | `/api/profile?email=email` | Fetch student profile |
+| PUT | `/api/profile` | Update student profile |
+| DELETE | `/api/profile?email=email` | Delete student profile |
+
+## Database
+
+- Database: MyVidyon
+- Collection: Students
+
+### Student Fields
+
 - Name
 - Email
 - Phone
 - Course
 - College
+- CreatedAt
 
-### MongoDB Integration
-- MongoDB database connection
-- Student profile storage
-- Profile update functionality
-- API integration using Next.js
+## API Testing
 
-## Database Structure
+The backend APIs were tested using Postman.
 
-**Database Name:** MyVidyon
+- POST – Create/Save profile
+- GET – Retrieve profile
+- PUT – Update profile
+- DELETE – Delete profile
 
-**Collection Name:** Students
+## Backend Architecture
 
-| Field | Data Type |
-|---|---|
-| _id | ObjectId |
-| name | String |
-| email | String |
-| phone | String |
-| course | String |
-| college | String |
-| createdAt | Date |
+Frontend → Next.js API Routes → MongoDB → Response → Frontend
 
-## Database Operations
-- Create: Save student profile information.
-- Update: Update existing profile information using email.
-- Read: Verify stored records through MongoDB Compass.
-- Delete: Not implemented.
-
-## Project Structure
-
-```text
-myvidyon-app/
-├── app/
-│   ├── api/
-│   │   └── profile/
-│   │       └── route.ts
-│   ├── dashboard/
-│   │   └── profile/
-│   ├── login/
-│   └── page.tsx
-├── lib/
-│   └── mongodb.ts
-├── .env.local
-└── README.md
-```
-
-## MongoDB Configuration
-
-Create a `.env.local` file in the project root and add:
-
-```env
-MONGODB_URI=mongodb://localhost:27017/MyVidyon
-```
-
-Do not upload `.env.local` to GitHub.
-
-## Running the Project
+## Run Locally
 
 1. Clone the repository.
 2. Install dependencies:
@@ -99,23 +68,22 @@ Do not upload `.env.local` to GitHub.
 npm install
 ```
 
-3. Configure the MongoDB connection in `.env.local`.
+3. Configure `.env.local`:
+
+```env
+MONGODB_URI=mongodb://localhost:27017/MyVidyon
+```
+
 4. Start the development server:
 
 ```bash
 npm run dev
 ```
 
-5. Open:
-
-```text
-http://localhost:3000
-```
+5. Open `http://localhost:3000` in your browser.
 
 ## Project Status
-The student registration, login interface, dashboard, profile management, and MongoDB profile integration have been implemented.
 
-Authentication is currently a frontend demonstration and is not yet connected to a secure authentication system.
+Frontend pages, profile management, MongoDB integration, and basic CRUD APIs are implemented.
 
-## Developer
-Developed as part of a CSE internship project.
+Authentication security and document verification features can be developed further.
