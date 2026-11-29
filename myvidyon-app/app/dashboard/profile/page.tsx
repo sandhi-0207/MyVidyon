@@ -9,20 +9,53 @@ export default function ProfilePage() {
   const [college, setCollege] = useState("");
   const [phone, setPhone] = useState("");
   const [message, setMessage] = useState("");
+  const [loading, setLoading] = useState(false);
 
   useEffect(() => {
-    setName(localStorage.getItem("studentName") || "");
-    setEmail(localStorage.getItem("studentEmail") || "");
-    setCourse(localStorage.getItem("studentCourse") || "");
-    setCollege(localStorage.getItem("studentCollege") || "");
-    setPhone(localStorage.getItem("studentPhone") || "");
-  }, []);
+  const savedEmail = localStorage.getItem("studentEmail") || "";
 
-  const handleSave = async () => {
-  if (!name || !email || !phone || !course || !college) {
-    alert("Please fill all fields!");
+  setEmail(savedEmail);
+  setName(localStorage.getItem("studentName") || "");
+
+  if (!savedEmail) return;
+
+  const fetchProfile = async () => {
+    try {
+      const response = await fetch(
+        `/api/profile?email=${encodeURIComponent(savedEmail)}`
+      );
+
+      if (!response.ok) {
+        return;
+      }
+
+      const data = await response.json();
+
+      setName(data.name || "");
+      setEmail(data.email || "");
+      setPhone(data.phone || "");
+      setCourse(data.course || "");
+      setCollege(data.college || "");
+    } catch (error) {
+      console.error("Error fetching profile:", error);
+    }
+  };
+
+  fetchProfile();
+}, []);
+
+const handleSave = async (e: React.FormEvent<HTMLFormElement>) => {
+  e.preventDefault();
+
+  if (!name.trim() || !email.trim() || !phone.trim() || !course.trim() || !college.trim()) {
+    setMessage("Please fill all fields!");
     return;
   }
+
+  if (loading) return;
+
+  setLoading(true);
+  setMessage("");
 
   try {
     const response = await fetch("/api/profile", {
@@ -39,19 +72,26 @@ export default function ProfilePage() {
       }),
     });
 
+
     const data = await response.json();
 
-    if (response.ok) {
-      localStorage.setItem("studentName", name);
-      localStorage.setItem("studentEmail", email);
-
-      alert("Profile saved successfully to MongoDB!");
-    } else {
-      alert(data.message || "Failed to save profile");
+    if (!response.ok) {
+      setMessage(data.message || "Failed to save profile.");
+      return;
     }
+
+    localStorage.setItem("studentName", name);
+    localStorage.setItem("studentEmail", email);
+    localStorage.setItem("studentCourse", course);
+    localStorage.setItem("studentCollege", college);
+    localStorage.setItem("studentPhone", phone);
+
+    setMessage("Profile saved successfully to MongoDB!");
   } catch (error) {
     console.error("Error saving profile:", error);
-    alert("Something went wrong!");
+    setMessage("Unable to connect to server. Please try again.");
+  } finally {
+    setLoading(false);
   }
 };
 
@@ -151,11 +191,12 @@ export default function ProfilePage() {
 
             {/* Save Button */}
             <button
-              type="submit"
-              className="w-full rounded-lg bg-blue-600 p-3 font-semibold text-white transition hover:bg-blue-700"
-            >
-              Save Profile
-            </button>
+  type="submit"
+  disabled={loading}
+  className="w-full rounded-lg bg-blue-600 p-3 font-semibold text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:bg-gray-400"
+>
+  {loading ? "Saving..." : "Save Profile"}
+</button>
 
           </form>
 
