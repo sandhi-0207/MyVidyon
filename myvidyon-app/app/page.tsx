@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
+
 
 export default function Home() {
   const [name, setName] = useState("");
@@ -8,6 +10,7 @@ export default function Home() {
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [message, setMessage] = useState("");
+  const router = useRouter();
 
   function handleRegister(e: React.FormEvent) {
     e.preventDefault();
@@ -23,6 +26,9 @@ export default function Home() {
     }
 
     setMessage("Registration successful!");
+    setTimeout(() => {
+  router.push("/login");
+}, 1500);
   }
 
   return (
