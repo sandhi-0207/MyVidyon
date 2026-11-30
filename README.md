@@ -1,25 +1,67 @@
-## Day 12 – Testing & Debugging
+# MyVidyon – Intelligent Student Onboarding and Document Verification Platform
 
-### Testing Activities
-- Performed manual testing of registration and login functionalities.
-- Tested profile form submission and validation.
-- Tested HTTP methods (POST, GET, PUT, DELETE) using Postman.
-- Verified profile data integration between frontend and backend.
-- Tested dashboard and profile page navigation.
-- Verified MongoDB database operations.
-- Documented test cases and testing results in `TEST_CASES.md`.
+## About
 
-### Testing Types
-- Manual Testing
-- Functional Testing
-- Integration Testing
-- System Testing
-- Regression Testing
+MyVidyon is a web-based student onboarding platform that simplifies student profile management, document submission, OCR-based text extraction, document verification, and onboarding progress tracking. It also includes an Admin Dashboard and an AI Assistant chatbot to support students.
 
-### Testing Documentation
-Test cases, expected results, actual results, and test statuses are documented in `TEST_CASES.md`.
+## Features
 
-### Bugs & Debugging
-Testing results and identified issues are documented in `TEST_CASES.md`. Issues encountered during development were addressed as required.
+- **Student Module:** Login, profile management, dashboard and onboarding progress.
+- **Document Upload:** Upload student documents in PDF and image formats.
+- **OCR Module:** Extract text from uploaded documents using Tesseract.js and PDF.js.
+- **Document Tracking:** Track Pending, Verified and Rejected document statuses.
+- **Admin Module:** View, review, verify and reject student documents.
+- **AI Assistant:** Provides guidance on document uploads, verification and onboarding.
 
----
+## Technologies Used
+
+- Next.js
+- React
+- TypeScript
+- Tailwind CSS
+- MongoDB
+- Tesseract.js
+- PDF.js
+
+## Installation and Setup
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/sandhi-0207/MyVidyon.git
+```
+
+### 2. Navigate to the Project
+
+```bash
+cd MyVidyon
+```
+
+### 3. Install Dependencies
+
+```bash
+npm install
+```
+
+### 4. Run the Application
+
+```bash
+npm run dev
+```
+
+Open http://localhost:3000 in your browser.
+
+## Project Objective
+
+To simplify student onboarding through digital document submission, OCR-based text extraction, document verification and centralized onboarding tracking.
+
+## Future Enhancements
+
+- Automated document validation
+- Email notifications
+- Enhanced authentication and security
+- Advanced AI chatbot integration
+
+## Developer
+
+Developed as a student onboarding and document verification platform project.
